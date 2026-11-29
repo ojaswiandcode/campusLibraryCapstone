@@ -63,7 +63,7 @@ r.post('/:id/return', async (req, res) => {
 
 r.get('/my', async (req, res) => {
   const records = await IssueRecord.find({ student: req.user._id })
-    .populate('book', 'title author category')
+    .populate('book', 'title author category isbn coverUrl')
     .sort({ issueDate: -1 });
   res.json(records.map((rec) => {
     const issued = rec.status === 'issued';

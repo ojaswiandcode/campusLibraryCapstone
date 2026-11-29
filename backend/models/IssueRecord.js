@@ -11,6 +11,7 @@ const issueSchema = new mongoose.Schema(
     renewals: { type: Number, default: 0 },
     lateFee: { type: Number, default: 0 },
     feePaid: { type: Boolean, default: false },
+    lastReminderAt: Date,
     status: { type: String, enum: ['issued', 'returned'], default: 'issued', index: true },
   },
   { timestamps: true }

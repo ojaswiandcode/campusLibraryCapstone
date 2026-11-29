@@ -123,3 +123,46 @@ th { background: #faf9fe; font-weight: 700; color: var(--muted); font-size: .85r
 .vcol span { font-size: .8rem; color: var(--muted); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
 @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+
+/* ---- v3: real covers, detail popup, polish ---- */
+.topbar { position: sticky; top: 0; z-index: 20; }
+.logo { display: inline-block; width: 16px; height: 22px; background: var(--sun); border-radius: 2px 4px 4px 2px; box-shadow: inset 4px 0 0 rgba(0,0,0,.22); margin-right: .55rem; vertical-align: -3px; }
+.row.between { justify-content: space-between; }
+.row.head { margin-top: 2.2rem; } .row.head h3 { margin: 0; }
+
+.hero { background: linear-gradient(120deg, var(--ink) 30%, #3b2f93); position: relative; overflow: hidden; }
+.hero::after { content: ''; position: absolute; right: -70px; top: -70px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(var(--sun), transparent 70%); opacity: .28; pointer-events: none; }
+.hero > * { position: relative; z-index: 1; }
+
+.cover { position: relative; overflow: hidden; }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover.mini { width: 36px; height: 54px; aspect-ratio: auto; padding: 0; flex: none; border-radius: 2px 5px 5px 2px; box-shadow: 0 3px 8px -3px rgba(27,31,75,.6); }
+.cover.mini > :not(img) { display: none; }
+.cover::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 7px 0 8px -4px rgba(0,0,0,.35); border-radius: inherit; }
+
+.cover-btn, .cover-btn:hover:not(:disabled) { background: none; border: none; padding: 0; display: block; width: 100%; border-radius: 4px 10px 10px 4px; }
+.book .t { font-weight: 700; line-height: 1.25; }
+.book .a { color: var(--muted); font-size: .88rem; }
+.book button:not(.cover-btn) { padding: .5rem .9rem; }
+
+.skel { aspect-ratio: 2 / 3; border-radius: 4px 10px 10px 4px; background: linear-gradient(90deg, #ebe9f5 25%, #f7f6fc 50%, #ebe9f5 75%); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+.backdrop { position: fixed; inset: 0; background: rgba(20,22,50,.62); display: grid; place-items: center; padding: 1rem; z-index: 40; animation: fade .15s ease-out; }
+.modal { position: relative; background: #fff; border-radius: 18px; width: 100%; max-width: 740px; max-height: 92vh; overflow: auto; display: grid; grid-template-columns: 230px 1fr; gap: 1.75rem; padding: 1.75rem; animation: pop2 .2s ease-out; }
+.modal .x { position: absolute; right: .75rem; top: .75rem; padding: .25rem .6rem; }
+.modal .detail h3 { font-size: 1.7rem; line-height: 1.15; margin: .6rem 0 .25rem; }
+.modal .detail p { margin: .2rem 0; }
+.meter { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 1rem 0 .4rem; }
+.meter i { display: block; height: 100%; background: var(--mint); }
+.modal .row { margin-top: 1rem; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes pop2 { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+@media (max-width: 640px) { .modal { grid-template-columns: 1fr; } .modal .cover { max-width: 180px; margin: 0 auto; } }
+@media (prefers-reduced-motion: reduce) { .skel, .backdrop, .modal { animation: none; } }
+
+/* wishlist heart on covers */
+.cover-wrap { position: relative; }
+.heart { position: absolute; top: 8px; right: 8px; z-index: 2; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.93); color: var(--ink); border: none; box-shadow: 0 2px 8px rgba(0,0,0,.28); }
+.heart:hover:not(:disabled) { background: #fff; color: var(--coral); }
+.heart.on { color: var(--coral); }

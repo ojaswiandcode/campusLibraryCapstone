@@ -3,6 +3,7 @@ import IssueRecord from '../models/IssueRecord.js';
 import Book from '../models/Book.js';
 import User from '../models/User.js';
 import { protect, staff } from '../middleware/auth.js';
+import { sendOverdueReminders } from '../jobs/overdueMailer.js';
 
 const r = Router();
 r.use(protect, staff);
@@ -106,5 +107,8 @@ r.get('/by-category', async (req, res) => {
     { $project: { _id: 0, category: '$_id', count: 1 } },
   ]));
 });
+
+// Send overdue reminders right now (also runs daily by itself)
+r.post('/send-reminders', async (req, res) => res.json(await sendOverdueReminders({ force: true })));
 
 export default r;

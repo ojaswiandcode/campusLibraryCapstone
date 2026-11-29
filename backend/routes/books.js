@@ -28,7 +28,10 @@ r.get('/', async (req, res) => {
   ]);
   const have = new Set(mine.map(String));
   // `borrowed` = this student currently holds a copy
-  const items = docs.map((b) => ({ ...b.toObject(), borrowed: have.has(String(b._id)) }));
+  const wished = new Set((req.user.wishlist || []).map(String));
+  const items = docs.map((b) => ({
+    ...b.toObject(), borrowed: have.has(String(b._id)), wished: wished.has(String(b._id)),
+  }));
   res.json({ items, total, page, pages: Math.ceil(total / limit) || 1 });
 });
 
@@ -41,9 +44,9 @@ r.get('/:id', async (req, res) => {
 });
 
 r.post('/', staff, async (req, res) => {
-  const { title, author, category, isbn, totalCopies = 1 } = req.body;
+  const { title, author, category, isbn, coverUrl, totalCopies = 1 } = req.body;
   const book = await Book.create({
-    title, author, category, isbn, totalCopies, availableCopies: totalCopies,
+    title, author, category, isbn, coverUrl, totalCopies, availableCopies: totalCopies,
   });
   res.status(201).json(book);
 });
@@ -51,7 +54,7 @@ r.post('/', staff, async (req, res) => {
 r.put('/:id', staff, async (req, res) => {
   const book = await Book.findById(req.params.id);
   if (!book) return res.status(404).json({ message: 'Book not found' });
-  const { title, author, category, isbn, totalCopies } = req.body;
+  const { title, author, category, isbn, coverUrl, totalCopies } = req.body;
   if (totalCopies !== undefined) {
     const out = book.totalCopies - book.availableCopies; // copies currently issued
     if (totalCopies < out)
@@ -59,7 +62,7 @@ r.put('/:id', staff, async (req, res) => {
     book.totalCopies = totalCopies;
     book.availableCopies = totalCopies - out;
   }
-  Object.assign(book, { title, author, category, isbn });
+  Object.assign(book, { title, author, category, isbn, coverUrl });
   await book.save();
   res.json(book);
 });

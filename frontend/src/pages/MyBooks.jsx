@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, fmtDate, rupees } from '../api.js';
 import { useToast } from '../context/Toast.jsx';
+import BookCover from '../components/BookCover.jsx';
 
 const hue = (c = '') => [...c].reduce((a, ch) => a + ch.charCodeAt(0) * 7, 0) % 360;
 const dueText = (r) => {
@@ -43,7 +44,7 @@ export default function MyBooks() {
       <ul className="loans">
         {issued.map((r) => (
           <li key={r._id}>
-            <div className="mini" style={{ '--h': hue(r.book?.category) }} />
+            <BookCover book={r.book || {}} size="mini" />
             <div className="grow">
               <strong>{r.book?.title}</strong>
               <div className="muted">
