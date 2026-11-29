@@ -147,3 +147,12 @@ frontend/src/
 - Student dashboard with issued books and dues: done
 - Librarian reports with aggregation (most-borrowed books, overdue list): done
 - Collections User, Book, IssueRecord: done
+
+## Deployment (free tier)
+
+1. **Database:** MongoDB Atlas free (M0) cluster. Create a database user, allow network access from anywhere (`0.0.0.0/0`), and copy the connection string with `/campuslibrary` as the database name.
+2. **Backend:** Render, New Web Service from the GitHub repo. Root directory `backend`, build command `npm install`, start command `npm start`, health check path `/api/health`. Environment variables: `MONGO_URI`, `JWT_SECRET` (a long random string), and optionally the others from the table above.
+3. **Seed once:** run `npm run seed` locally with `MONGO_URI` pointing at Atlas to load the demo data.
+4. **Frontend:** Vercel, import the same repo. Root directory `frontend`, framework Vite. Environment variable `VITE_API_URL` set to the Render URL (no trailing slash). `frontend/vercel.json` makes page refreshes work with React Router.
+
+Notes: free Render services sleep after inactivity, so the first request can take up to a minute and the daily reminder job only runs while the service is awake (the Send reminders button always works). Free hosting may block outbound SMTP, in which case reminders are printed in the server logs.
